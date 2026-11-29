@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEXA — Ritmo e Evolução</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0D0F12;
+      --card: #171A21;
+      --card-2: #1D212B;
+      --lime: #C6FF00;
+      --lime-soft: rgba(198, 255, 0, 0.12);
+      --amber: #E5A93C;
+      --coral: #F25C66;
+      --text: #F4F6F9;
+      --muted: #8E97A6;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #090A0D;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .device {
+      width: 100%;
+      max-width: 412px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 780px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .header {
+      padding: 18px 20px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--lime);
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pts-chip {
+      background: var(--card);
+      border: 1px solid rgba(198, 255, 0, 0.28);
+      color: var(--lime);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .icon-btn.active {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    .main {
+      flex: 1;
+      padding: 16px 20px 24px;
+      overflow-y: auto;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .semaforo {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .day {
+      background: var(--card-2);
+      border-radius: 10px;
+      padding: 8px 2px;
+      text-align: center;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin: 6px auto 0;
+    }
+    .dot.g { background: var(--lime); }
+    .dot.a { background: var(--amber); }
+    .dot.n { background: #363C49; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .metric {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .metric-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .lime { color: var(--lime); }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .btn-primary {
+      background: var(--lime);
+      color: #0D0F12;
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-alert {
+      background: rgba(242, 92, 102, 0.12);
+      color: #FF8A92;
+      border-color: rgba(242, 92, 102, 0.28);
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--lime-soft);
+      border: 1px solid rgba(198, 255, 0, 0.25);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text);
+      display: none;
+    }
+
+    .feedback.visible { display: block; }
+
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: var(--card-2);
+      border: 1px solid rgba(198, 255, 0, 0.35);
+      display: grid;
+      place-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--lime);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-edit {
+      position: absolute;
+      right: -4px;
+      bottom: -4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--lime);
+      color: #0D0F12;
+      border: 2px solid var(--card);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .avatar-edit svg {
+      width: 12px;
+      height: 12px;
+      stroke-width: 2.2;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .info-box {
+      background: var(--card-2);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .info-k { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+    .info-v {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .row-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .badge-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--card-2);
+      color: var(--lime);
+    }
+
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 8px 6px 12px;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 5px 2px;
+    }
+
+    .nav-item.active {
+      color: var(--lime);
+      font-weight: 600;
+    }
+
+    svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+</head>
+<body>
+  <div class="device">
+    <header class="header">
+      <div>
+        <div class="brand">VEXA</div>
+        <span class="brand-sub">Ritmo e Evolução</span>
+      </div>
+      <div class="header-right">
+        <div class="pts-chip" id="ptsDisplay">420 PTS</div>
+        <button class="icon-btn" id="topProfileBtn" title="Perfil" onclick="openTab('perfil', null)">
+          <svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- INÍCIO -->
+      <section class="screen active" id="tab-inicio">
+        <div class="card">
+          <span class="eyebrow">Semáforo de Consistência</span>
+          <div class="title">Constância sem pressão excessiva</div>
+          <p class="desc">Acompanhe seu ritmo semanal. Dias de ajuste também contam quando há registro consciente.</p>
+          <div class="semaforo">
+            <div class="day">SEG<div class="dot g"></div></div>
+            <div class="day">TER<div class="dot g"></div></div>
+            <div class="day">QUA<div class="dot a"></div></div>
+            <div class="day">QUI<div class="dot g"></div></div>
+            <div class="day">SEX<div class="dot g"></div></div>
+            <div class="day">SÁB<div class="dot g"></div></div>
+            <div class="day">DOM<div class="dot n" id="domDot"></div></div>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-label">Saldo do Dia</div>
+            <div class="metric-val lime">-420 kcal</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Além da Balança</div>
+            <div class="metric-val">+14s/km</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">Apoio Imediato</span>
+          <div class="title">Resposta rápida para a rotina</div>
+          <div class="stack">
+            <button class="btn btn-alert" onclick="showMsg('inicio', 'SOS Crise do Doce: aguarde 10 minutos, hidrate-se e avalie se o impulso é fome real ou cansaço. Alternativa leve: fruta com cacau 70% (+35 pts ao concluir).')">
+              <span>Crise do Doce — Protocolo de 10 min</span>
+              <span>→</span>
+            </button>
+            <button class="btn btn-secondary" onclick="showMsg('inicio', 'Modo Dia Corrido: em janelas curtas, priorize proteína magra + vegetais/salada e evite molhos densos sem perder tempo analisando item por item.')">
+              <span>Modo Dia Corrido — Decisão em 10s</span>
+              <span>→</span>
+            </button>
+            <button class="btn btn-primary" onclick="addPts(50, 'inicio', 'Check-in diário registrado. +50 PTS adicionados.')">
+              <span>Registrar Check-in de Hoje</span>
+              <span>+50 PTS</span>
+            </button>
+          </div>
+          <div class="feedback" id="fb-inicio"></div>
+        </div>
+      </section>
+
+      <!-- NUTRIÇÃO -->
+      <section class="screen" id="tab-nutri">
+        <div class="card">
+          <span class="eyebrow">Nutrição com IA</span>
+          <div class="title">Diário Fotográfico e Macros</div>
+          <p class="desc">Registro obrigatório de refeições e lanches com leitura automática de porções e calorias.</p>
+          <div class="metrics" style="margin-top: 12px; margin-bottom: 10px;">
+            <div class="metric" style="background: var(--card-2); border: none;">
+              <div class="metric-label">Proteína</div>
+              <div class="metric-val lime">138g</div>
+            </div>
+            <div class="metric" style="background: var(--card-2); border: none;">
+              <div class="metric-label">Calorias</div>
+              <div class="metric-val">1.780 kcal</div>
+            </div>
+          </div>
+          <div class="stack">
+            <button class="btn btn-primary" onclick="addPts(30, 'nutri', 'Refeição analisada pela IA (estimativa automática de macros salva). +30 PTS.')">
+              <span>Registrar Foto de Refeição</span>
+              <span>+30 PTS</span>
+            </button>
+            <button class="btn btn-secondary" onclick="showMsg('nutri', 'Scanner ativo: aponte a câmera para o cardápio ou rótulo para comparar opções alinhadas à sua meta do dia.')">
+              <span>Scanner de Cardápio e Rótulos</span>
+              <span>→</span>
+            </button>
+            <button class="btn btn-secondary" onclick="showMsg('nutri', 'Modo Refeição Livre programado: o saldo calórico será redistribuído de forma equilibrada nos dias adjacentes.')">
+              <span>Modo Refeição Livre (Sem Culpa)</span>
+              <span>→</span>
+            </button>
+          </div>
+          <div class="feedback" id="fb-nutri"></div>
+        </div>
+      </section>
+
+      <!-- TREINOS -->
+      <section class="screen" id="tab-treinos">
+        <div class="card">
+          <span class="eyebrow">Performance & Integrações</span>
+          <div class="title">Strava e Multi-Modalidade</div>
+          <p class="desc">Corrida, caminhada, passos, musculação, CrossFit, Hyrox e missões no mapa local.</p>
+          <div class="stack">
+            <button class="btn btn-primary" onclick="addPts(50, 'treinos', 'Atividade sincronizada do Strava: 6,2 km • pace 5:28/km. +50 PTS.')">
+              <span>Sincronizar Atividade (Strava)</span>
+              <span>+50 PTS</span>
+            </button>
+            <button class="btn btn-secondary" onclick="addPts(40, 'treinos', 'Missão Local concluída: novo percurso explorado. +40 PTS.')">
+              <span>Radar de Missões Locais</span>
+              <span>+40 PTS</span>
+            </button>
+          </div>
+          <div class="feedback" id="fb-treinos"></div>
+        </div>
+      </section>
+
+      <!-- SQUAD -->
+      <section class="screen" id="tab-squad">
+        <div class="card">
+          <span class="eyebrow">Comunidade Nivelada</span>
+          <div class="title">Squad: Fase Atual de Evolução</div>
+          <p class="desc">Grupos sugeridos pelo seu momento atual de emagrecimento para evitar comparações desproporcionais.</p>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">Diálogo em Tempo Real</span>
+          <div class="title">IA Parceira e Ouvinte ao Vivo</div>
+          <p class="desc">Conversa por voz durante caminhadas, corridas ou treinos para organizar pensamentos e manter o foco.</p>
+          <div class="stack">
+            <button class="btn btn-primary" onclick="showMsg('squad', 'Sessão de voz pronta: a IA acompanha seu ritmo em tempo real para ouvir, ajudar a destravar pensamentos e manter sua motivação.')">
+              <span>Iniciar Conversa em Tempo Real</span>
+              <span>AO VIVO</span>
+            </button>
+            <button class="btn btn-secondary" onclick="addPts(100, 'squad', 'Check-in corporal semanal armazenado no cofre privado com análise da IA. +100 PTS.')">
+              <span>Check-in Corporal Semanal (Cofre)</span>
+              <span>+100 PTS</span>
+            </button>
+          </div>
+          <div class="feedback" id="fb-squad"></div>
+        </div>
+      </section>
+
+      <!-- PRÊMIOS -->
+      <section class="screen" id="tab-premios">
+        <div class="card">
+          <span class="eyebrow">VEXA Rewards</span>
+          <div class="title">Recompensas por Consistência</div>
+          <p class="desc">Metas concluídas liberam benefícios selecionados pela IA, incluindo opções de refeição livre planejada.</p>
+          <div class="stack">
+            <button class="btn btn-primary" onclick="redeemReward()">
+              <span>Resgatar Benefício (500 PTS)</span>
+              <span>RESGATAR</span>
+            </button>
+          </div>
+          <div class="feedback" id="fb-premios"></div>
+        </div>
+      </section>
+
+      <!-- PERFIL -->
+      <section class="screen" id="tab-perfil">
+        <div class="card">
+          <div class="profile-head">
+            <div class="avatar-wrap">
+              <div class="avatar" id="avatarBox" onclick="triggerPhotoPick()" title="Selecionar foto de perfil">
+                <span id="avatarInitials">DL</span>
+              </div>
+              <button type="button" class="avatar-edit" onclick="triggerPhotoPick()" title="Alterar foto">
+                <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </button>
+              <input type="file" id="photoInput" accept="image/*" style="display: none;" onchange="handlePhotoChange(event)" />
+            </div>
+            <div>
+              <div class="title" style="margin-bottom: 2px;">Diego Loofe</div>
+              <div class="desc">@diegoloofe • Toque na foto para alterar</div>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-box">
+              <div class="info-k">Altura</div>
+              <div class="info-v">1,78 m</div>
+            </div>
+            <div class="info-box">
+              <div class="info-k">IMC Atual</div>
+              <div class="info-v lime" id="imcVal">30.9</div>
+            </div>
+            <div class="info-box">
+              <div class="info-k">Tipo Sang.</div>
+              <div class="info-v">O+</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">Dados e Segurança</span>
+          <div class="row-item">
+            <span>Nascimento</span>
+            <span class="badge-pill">22/05/1999</span>
+          </div>
+          <div class="row-item">
+            <span>Integração Strava</span>
+            <span class="badge-pill">Conectado</span>
+          </div>
+          <div class="row-item">
+            <span>Cofre de Fotos Corporais</span>
+            <span class="badge-pill">Privacidade Blindada</span>
+          </div>
+          <div class="stack">
+            <button class="btn btn-secondary" onclick="triggerPhotoPick()">
+              <span>Escolher Foto de Perfil</span>
+              <span>→</span>
+            </button>
+          </div>
+          <div class="feedback" id="fb-perfil"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="nav">
+      <button class="nav-item active" data-tab="inicio" onclick="openTab('inicio', this)">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Início</span>
+      </button>
+      <button class="nav-item" data-tab="nutri" onclick="openTab('nutri', this)">
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3 12 12"/><path d="M16 3h5v5"/></svg>
+        <span>Nutri IA</span>
+      </button>
+      <button class="nav-item" data-tab="treinos" onclick="openTab('treinos', this)">
+        <svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>
+        <span>Treinos</span>
+      </button>
+      <button class="nav-item" data-tab="squad" onclick="openTab('squad', this)">
+        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Squad</span>
+      </button>
+      <button class="nav-item" data-tab="premios" onclick="openTab('premios', this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        <span>Prêmios</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    let pts = 420;
+    const savedPhoto = localStorage.getItem('vexa_profile_photo');
+    if (savedPhoto) {
+      renderAvatar(savedPhoto);
+    }
+
+    function openTab(tabName, btnEl) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(n => {
+        n.classList.toggle('active', n.dataset.tab === tabName);
+      });
+
+      document.getElementById('topProfileBtn').classList.toggle('active', tabName === 'perfil');
+    }
+
+    function showMsg(tabName, text) {
+      const el = document.getElementById('fb-' + tabName);
+      el.textContent = text;
+      el.classList.add('visible');
+    }
+
+    function addPts(amount, tabName, text) {
+      pts += amount;
+      document.getElementById('ptsDisplay').textContent = pts + ' PTS';
+      document.getElementById('domDot').className = 'dot g';
+      showMsg(tabName, text);
+    }
+
+    function redeemReward() {
+      if (pts >= 500) {
+        pts -= 500;
+        document.getElementById('ptsDisplay').textContent = pts + ' PTS';
+        showMsg('premios', 'Benefício liberado pela consistência: cupom VEXA15 para sua refeição livre planejada.');
+      } else {
+        showMsg('premios', `Faltam ${500 - pts} PTS para resgatar. Continue registrando refeições e treinos.`);
+      }
+    }
+
+    function triggerPhotoPick() {
+      document.getElementById('photoInput').click();
+    }
+
+    function handlePhotoChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        localStorage.setItem('vexa_profile_photo', dataUrl);
+        renderAvatar(dataUrl);
+        showMsg('perfil', 'Foto de perfil atualizada e salva neste dispositivo.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderAvatar(src) {
+      const box = document.getElementById('avatarBox');
+      box.innerHTML = `<img src="${src}" alt="Foto de perfil" />`;
+    }
+  </script>
+</body>
+</html>
